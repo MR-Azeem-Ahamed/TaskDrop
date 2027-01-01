@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+.radial-blur-bg {
+  background-image: radial-gradient(
+  circle at center,
+  
+  #654D3E 5%,
+  #C5C598 50%,
+  #F5EECD 100%
+);
+  background-attachment: fixed;
+}
+
+
+

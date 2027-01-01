@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jaini&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./output.css" />
+  <link rel="icon" href="images/task_drop_logo.png">
+  <title>TaskDrop</title>
+</head>
+<body class="radial-blur-bg min-h-screen">
+  <header class=" w-full bg-[#C5C598] border-b-4 border-[#654D3E] shadow-sm">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
+        <img
+          src="images/task_drop_logo.png"
+          alt="TaskDrop Logo"
+          class="h-9 w-9 object-contain"
+        >
+        <h2 class="font-['Jaini'] text-3xl leading-none tracking-wide">
+          <span class="text-[#8D9059]">Task</span><span class="text-[#654D3E]">Drop</span>
+        </h2>
+      </a>
+      <a
+        href="#tasks"
+        class="text-[#8D9059] font-medium px-4 py-2 rounded-lg hover:bg-[#654D3E] transition-colors duration-200"
+      >
+        My Tasks
+      </a>
+    </nav>
+  </header>
+
+  <main class="min-h-[calc(100vh-4.25rem)] flex items-center justify-center px-4 py-8 sm:px-6 lg:px-8">
+    <section
+      id="tasks"
+      aria-labelledby="checklist-heading"
+      class="w-full max-w-xl bg-[#C5C598]/55 backdrop-blur-md border-[3px] border-[#654D3E]/80 rounded-2xl p-5 sm:p-7 shadow-lg text-[#654D3E]"
+    >
+      
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#654D3E]/30">
+        <div>
+          <h1 id="checklist-heading" class="font-['Jaini'] text-3xl sm:text-4xl leading-none tracking-wide">
+            Checklist
+          </h1>
+          <p class="text-xs sm:text-sm text-[#654D3E]/85 mt-1">
+            Drop a task in and check it off when your done.
+          </p>
+        </div>
+        <span
+          id="task-counter"
+          class="text-xs sm:text-sm font-semibold bg-white/80 border border-[#654D3E]/40 px-3 py-1 rounded-full"
+        >
+          0 remaining
+        </span>
+      </div>
+
+      <form id="task-form" class="mt-5 flex flex-col sm:flex-row gap-2.5">
+        <label for="task-input" class="sr-only">New task</label>
+        <input
+          id="task-input"
+          type="text"
+          placeholder="Add a new task..."
+          required
+          class="flex-1 min-w-0 bg-white text-[#654D3E] placeholder-[#654D3E]/55 border-2 border-[#654D3E] rounded-xl px-4 py-2.5 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#8D9059]"
+        >
+        <button
+          type="submit"
+          class="bg-[#8D9059] hover:bg-[#654D3E] text-white font-semibold px-5 py-2.5 rounded-xl border-2 border-[#654D3E] transition-colors duration-200 cursor-pointer shrink-0"
+        >
+          Add Task
+        </button>
+      </form>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="flex items-center gap-1.5" role="tablist" aria-label="Filter tasks">
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-btn px-3 py-1 rounded-lg font-medium bg-[#654D3E] text-white"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            data-filter="active"
+            class="filter-btn px-3 py-1 rounded-lg font-medium bg-white/70 text-[#654D3E] hover:bg-white transition-colors"
+          >
+            Pending
+          </button>
+          <button
+            type="button"
+            data-filter="completed"
+            class="filter-btn px-3 py-1 rounded-lg font-medium bg-white/70 text-[#654D3E] hover:bg-white transition-colors"
+          >
+            Done
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="clear-completed"
+          class="font-medium underline underline-offset-2 hover:text-[#8D9059] transition-colors"
+        >
+          Clear Done
+        </button>
+      </div>
+
+      <ul id="task-list" class="mt-4 space-y-2.5">
+        <li class="flex items-center justify-between gap-3 bg-white/90 border border-[#654D3E]/40 rounded-xl px-3.5 py-2.5">
+          <label class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer">
+            <input
+              type="checkbox"
+              class="h-4 w-4 accent-[#8D9059] rounded cursor-pointer shrink-0"
+            >
+            <span class="text-sm sm:text-base break-words">
+              Set up TaskDrop layout
+            </span>
+          </label>
+          <button
+            type="button"
+            aria-label="Delete task"
+            class="text-xs font-semibold text-[#654D3E]/70 hover:text-[#654D3E] px-2 py-1 rounded-md hover:bg-[#C5C598]/50 transition-colors shrink-0"
+          >
+            Delete
+          </button>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
